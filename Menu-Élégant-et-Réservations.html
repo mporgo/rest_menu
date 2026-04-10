@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Gourmet Élégant - Restaurant Gastronomique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#8D5A4C',secondary:'#E9D8C4'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Poppins', sans-serif;
+}
+h1, h2, h3, h4, h5, h6 {
+font-family: 'Playfair Display', serif;
+}
+.hero-section {
+background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://readdy.ai/api/search-image?query=elegant%20restaurant%20interior%20with%20warm%20lighting%2C%20wooden%20tables%20with%20white%20tablecloths%2C%20crystal%20glasses%2C%20and%20a%20sophisticated%20ambiance.%20The%20image%20should%20have%20a%20soft%2C%20warm%20color%20palette%20with%20amber%20and%20golden%20tones%2C%20creating%20an%20inviting%20and%20luxurious%20atmosphere&width=1920&height=1080&seq=1&orientation=landscape');
+background-size: cover;
+background-position: center;
+}
+.menu-item:hover .menu-overlay {
+opacity: 1;
+}
+.menu-overlay {
+transition: opacity 0.3s ease;
+opacity: 0;
+}
+.date-picker-cell {
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.date-picker-cell:hover:not(.date-disabled) {
+background-color: #E9D8C4;
+}
+.date-disabled {
+opacity: 0.3;
+cursor: not-allowed;
+}
+.date-selected {
+background-color: #8D5A4C !important;
+color: white !important;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+.time-slot {
+transition: all 0.2s ease;
+}
+.time-slot:hover:not(.time-disabled) {
+background-color: #E9D8C4;
+}
+.time-disabled {
+opacity: 0.3;
+cursor: not-allowed;
+}
+.time-selected {
+background-color: #8D5A4C !important;
+color: white !important;
+}
+.chef-quote {
+border-left: 3px solid #8D5A4C;
+}
+.slide {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+opacity: 0;
+transition: opacity 0.5s ease-in-out;
+}
+.slide.active {
+opacity: 1;
+}
+</style>
+</head>
+<body class="bg-white">
+<!-- Header -->
+<header class="fixed w-full bg-white bg-opacity-95 shadow-sm z-50">
+<div class="container mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<a href="#accueil" class="text-3xl font-['Pacifico'] text-primary">Le Gourmet</a>
+</div>
+<nav class="hidden md:flex space-x-8">
+<a href="#accueil" class="text-gray-800 hover:text-primary font-medium transition-colors">Accueil</a>
+<a href="#menu" class="text-gray-800 hover:text-primary font-medium transition-colors">Carte</a>
+<a href="#reservation" class="text-gray-800 hover:text-primary font-medium transition-colors">Réservation</a>
+<a href="#chef" class="text-gray-800 hover:text-primary font-medium transition-colors">Chef</a>
+<a href="#contact" class="text-gray-800 hover:text-primary font-medium transition-colors">Contact</a>
+</nav>
+<div class="md:hidden flex items-center">
+<button id="mobile-menu-button" class="w-10 h-10 flex items-center justify-center text-gray-800">
+<i class="ri-menu-line ri-lg"></i>
+</button>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="md:hidden hidden mt-4 pb-4">
+<div class="flex flex-col space-y-4">
+<a href="#accueil" class="text-gray-800 hover:text-primary font-medium transition-colors">Accueil</a>
+<a href="#menu" class="text-gray-800 hover:text-primary font-medium transition-colors">Carte</a>
+<a href="#reservation" class="text-gray-800 hover:text-primary font-medium transition-colors">Réservation</a>
+<a href="#chef" class="text-gray-800 hover:text-primary font-medium transition-colors">Chef</a>
+<a href="#contact" class="text-gray-800 hover:text-primary font-medium transition-colors">Contact</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Hero Section with Slideshow -->
+<section id="accueil" class="hero-section h-screen flex items-center justify-center relative">
+<div class="container mx-auto px-6 text-center text-white">
+<h1 class="text-5xl md:text-6xl font-bold mb-6">Le Gourmet Élégant</h1>
+<p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Une expérience culinaire exceptionnelle au cœur de Paris</p>
+<a href="#reservation" class="bg-primary hover:bg-opacity-90 text-white px-8 py-3 rounded-button text-lg font-medium transition-all whitespace-nowrap">Réserver une table</a>
+</div>
+<div class="absolute bottom-8 left-0 right-0 flex justify-center space-x-2">
+<button class="w-3 h-3 rounded-full bg-white bg-opacity-100" id="slide-dot-0"></button>
+<button class="w-3 h-3 rounded-full bg-white bg-opacity-50" id="slide-dot-1"></button>
+<button class="w-3 h-3 rounded-full bg-white bg-opacity-50" id="slide-dot-2"></button>
+</div>
+</section>
+<!-- Menu Section -->
+<section id="menu" class="py-20 bg-white">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">Notre Carte</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Découvrez notre sélection de plats préparés avec des ingrédients frais et locaux, sublimés par notre chef étoilé.</p>
+</div>
+<!-- Menu Filters -->
+<div class="flex justify-center mb-12">
+<div class="inline-flex bg-gray-100 rounded-full p-1">
+<button class="menu-filter-btn px-6 py-2 rounded-full bg-primary text-white whitespace-nowrap" data-filter="all">Tous</button>
+<button class="menu-filter-btn px-6 py-2 rounded-full text-gray-700 whitespace-nowrap" data-filter="entrees">Entrées</button>
+<button class="menu-filter-btn px-6 py-2 rounded-full text-gray-700 whitespace-nowrap" data-filter="plats">Plats</button>
+<button class="menu-filter-btn px-6 py-2 rounded-full text-gray-700 whitespace-nowrap" data-filter="desserts">Desserts</button>
+</div>
+</div>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Entrées -->
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="entrees">
+<img src="https://readdy.ai/api/search-image?query=elegant%20foie%20gras%20appetizer%20with%20fig%20compote%2C%20microgreens%2C%20and%20edible%20flowers%20on%20a%20black%20slate%20plate.%20The%20dish%20is%20artistically%20presented%20with%20a%20drizzle%20of%20balsamic%20reduction.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=2&orientation=landscape" alt="Foie Gras" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Foie Gras aux Figues</h3>
+<p class="text-gray-300 mt-2">Foie gras mi-cuit, compotée de figues et pain brioché toasté</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">24€</span>
+</div>
+</div>
+</div>
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="entrees">
+<img src="https://readdy.ai/api/search-image?query=elegant%20scallop%20carpaccio%20with%20citrus%20segments%2C%20microgreens%2C%20and%20edible%20flowers%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20a%20drizzle%20of%20olive%20oil.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=3&orientation=landscape" alt="Carpaccio de Saint-Jacques" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Carpaccio de Saint-Jacques</h3>
+<p class="text-gray-300 mt-2">Saint-Jacques fraîches, agrumes, huile d'olive vierge et fleur de sel</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">22€</span>
+</div>
+</div>
+</div>
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="entrees">
+<img src="https://readdy.ai/api/search-image?query=elegant%20burrata%20salad%20with%20heirloom%20tomatoes%2C%20basil%2C%20and%20edible%20flowers%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20a%20drizzle%20of%20balsamic%20reduction.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=4&orientation=landscape" alt="Burrata" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Burrata Crémeuse</h3>
+<p class="text-gray-300 mt-2">Burrata des Pouilles, tomates anciennes et pesto maison</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">18€</span>
+</div>
+</div>
+</div>
+<!-- Plats -->
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="plats">
+<img src="https://readdy.ai/api/search-image?query=elegant%20beef%20filet%20with%20truffle%20sauce%2C%20roasted%20vegetables%2C%20and%20a%20potato%20puree%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20microgreens.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=5&orientation=landscape" alt="Filet de Bœuf" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Filet de Bœuf Rossini</h3>
+<p class="text-gray-300 mt-2">Filet de bœuf, escalope de foie gras poêlée, sauce aux truffes</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">42€</span>
+<span class="bg-primary text-white text-xs px-2 py-1 rounded">Spécialité</span>
+</div>
+</div>
+</div>
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="plats">
+<img src="https://readdy.ai/api/search-image?query=elegant%20sea%20bass%20fillet%20with%20saffron%20sauce%2C%20seasonal%20vegetables%2C%20and%20herb%20oil%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20microgreens.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=6&orientation=landscape" alt="Bar" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Bar de Ligne</h3>
+<p class="text-gray-300 mt-2">Filet de bar, émulsion au safran, légumes de saison</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">36€</span>
+</div>
+</div>
+</div>
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="plats">
+<img src="https://readdy.ai/api/search-image?query=elegant%20risotto%20with%20wild%20mushrooms%2C%20parmesan%20shavings%2C%20and%20truffle%20oil%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20microgreens.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=7&orientation=landscape" alt="Risotto" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Risotto aux Cèpes</h3>
+<p class="text-gray-300 mt-2">Risotto crémeux, cèpes sautés, copeaux de parmesan et huile de truffe</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">28€</span>
+</div>
+</div>
+</div>
+<!-- Desserts -->
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="desserts">
+<img src="https://readdy.ai/api/search-image?query=elegant%20chocolate%20souffle%20with%20vanilla%20ice%20cream%20and%20gold%20leaf%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20a%20dusting%20of%20powdered%20sugar.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=8&orientation=landscape" alt="Soufflé au Chocolat" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Soufflé au Chocolat</h3>
+<p class="text-gray-300 mt-2">Soufflé au chocolat noir, cœur coulant, glace vanille</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">16€</span>
+<span class="bg-primary text-white text-xs px-2 py-1 rounded">Spécialité</span>
+</div>
+</div>
+</div>
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="desserts">
+<img src="https://readdy.ai/api/search-image?query=elegant%20creme%20brulee%20with%20caramelized%20sugar%20top%20and%20fresh%20berries%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20mint%20leaves.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=9&orientation=landscape" alt="Crème Brûlée" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Crème Brûlée</h3>
+<p class="text-gray-300 mt-2">Crème brûlée à la vanille de Madagascar</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">14€</span>
+</div>
+</div>
+</div>
+<div class="menu-item relative overflow-hidden rounded-lg shadow-md group" data-category="desserts">
+<img src="https://readdy.ai/api/search-image?query=elegant%20fruit%20tart%20with%20fresh%20seasonal%20fruits%2C%20pastry%20cream%2C%20and%20a%20glaze%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20mint%20leaves.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=600&height=400&seq=10&orientation=landscape" alt="Tarte aux Fruits" class="w-full h-64 object-cover object-top">
+<div class="menu-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-bold">Tarte aux Fruits de Saison</h3>
+<p class="text-gray-300 mt-2">Pâte sablée, crème pâtissière, fruits frais de saison</p>
+<div class="flex justify-between items-center mt-4">
+<span class="text-white font-medium">15€</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reservation Section -->
+<section id="reservation" class="py-20 bg-gray-50">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">Réservez Votre Table</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Réservez facilement votre table en quelques clics et recevez une confirmation immédiate.</p>
+</div>
+<div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-6">Informations</h3>
+<div class="space-y-4">
+<div>
+<label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+<input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Votre nom">
+</div>
+<div>
+<label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+<input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Votre email">
+</div>
+<div>
+<label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+<input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Votre téléphone">
+</div>
+<div>
+<label for="guests" class="block text-sm font-medium text-gray-700 mb-1">Nombre de personnes</label>
+<div class="flex items-center">
+<button id="decrease-guests" class="w-10 h-10 flex items-center justify-center bg-gray-200 rounded-l border-none !rounded-button">
+<i class="ri-subtract-line"></i>
+</button>
+<input type="number" id="guests" class="w-16 h-10 text-center border-y border-gray-300 focus:outline-none" value="2" min="1" max="12">
+<button id="increase-guests" class="w-10 h-10 flex items-center justify-center bg-gray-200 rounded-r border-none !rounded-button">
+<i class="ri-add-line"></i>
+</button>
+</div>
+</div>
+<div>
+<label for="special-requests" class="block text-sm font-medium text-gray-700 mb-1">Demandes spéciales (optionnel)</label>
+<textarea id="special-requests" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Allergies, occasions spéciales, etc."></textarea>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 p-8">
+<h3 class="text-2xl font-bold mb-6">Date & Heure</h3>
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Sélectionnez une date</label>
+<div id="date-picker" class="bg-white rounded border border-gray-300 overflow-hidden">
+<div class="flex justify-between items-center p-3 border-b">
+<button id="prev-month" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-primary">
+<i class="ri-arrow-left-s-line"></i>
+</button>
+<div id="current-month" class="font-medium">Juin 2025</div>
+<button id="next-month" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-primary">
+<i class="ri-arrow-right-s-line"></i>
+</button>
+</div>
+<div class="grid grid-cols-7 gap-1 p-2">
+<div class="text-center text-xs font-medium text-gray-500 py-1">L</div>
+<div class="text-center text-xs font-medium text-gray-500 py-1">M</div>
+<div class="text-center text-xs font-medium text-gray-500 py-1">M</div>
+<div class="text-center text-xs font-medium text-gray-500 py-1">J</div>
+<div class="text-center text-xs font-medium text-gray-500 py-1">V</div>
+<div class="text-center text-xs font-medium text-gray-500 py-1">S</div>
+<div class="text-center text-xs font-medium text-gray-500 py-1">D</div>
+<!-- Calendar cells will be generated by JS -->
+<div class="date-picker-cell text-center py-1 date-disabled">16</div>
+<div class="date-picker-cell text-center py-1 date-disabled">17</div>
+<div class="date-picker-cell text-center py-1 date-disabled">18</div>
+<div class="date-picker-cell text-center py-1 date-selected">19</div>
+<div class="date-picker-cell text-center py-1">20</div>
+<div class="date-picker-cell text-center py-1">21</div>
+<div class="date-picker-cell text-center py-1">22</div>
+<div class="date-picker-cell text-center py-1">23</div>
+<div class="date-picker-cell text-center py-1">24</div>
+<div class="date-picker-cell text-center py-1">25</div>
+<div class="date-picker-cell text-center py-1">26</div>
+<div class="date-picker-cell text-center py-1">27</div>
+<div class="date-picker-cell text-center py-1">28</div>
+<div class="date-picker-cell text-center py-1">29</div>
+<div class="date-picker-cell text-center py-1">30</div>
+<div class="date-picker-cell text-center py-1">1</div>
+<div class="date-picker-cell text-center py-1">2</div>
+<div class="date-picker-cell text-center py-1">3</div>
+<div class="date-picker-cell text-center py-1">4</div>
+<div class="date-picker-cell text-center py-1">5</div>
+<div class="date-picker-cell text-center py-1">6</div>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Sélectionnez une heure</label>
+<div class="grid grid-cols-3 gap-2">
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer time-disabled">12:00</div>
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer">12:30</div>
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer">13:00</div>
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer time-selected">19:30</div>
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer">20:00</div>
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer">20:30</div>
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer">21:00</div>
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer">21:30</div>
+<div class="time-slot text-center py-2 border border-gray-300 rounded cursor-pointer time-disabled">22:00</div>
+</div>
+</div>
+<button id="confirm-reservation" class="w-full bg-primary hover:bg-opacity-90 text-white py-3 rounded-button font-medium transition-all whitespace-nowrap">Confirmer la réservation</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Chef Section -->
+<section id="chef" class="py-20 bg-white">
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="text-4xl font-bold mb-6">Notre Chef</h2>
+<h3 class="text-2xl text-primary mb-4">Jean-Pierre Dubois</h3>
+<p class="text-gray-600 mb-6">Avec plus de 20 ans d'expérience dans les plus grands restaurants étoilés de France et d'Europe, Jean-Pierre Dubois apporte sa passion et sa créativité à chaque plat qu'il conçoit.</p>
+<div class="chef-quote pl-4 italic text-gray-700 mb-8">
+<p class="pl-4">"La cuisine est un art qui engage tous les sens. Je m'efforce de créer des plats qui racontent une histoire, qui évoquent des souvenirs et qui, surtout, procurent du plaisir."</p>
+</div>
+<h4 class="text-xl font-semibold mb-3">Spécialités du Chef</h4>
+<ul class="space-y-2 text-gray-600">
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2 text-primary">
+<i class="ri-check-line"></i>
+</div>
+Filet de Bœuf Rossini
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2 text-primary">
+<i class="ri-check-line"></i>
+</div>
+Soufflé au Chocolat
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2 text-primary">
+<i class="ri-check-line"></i>
+</div>
+Risotto aux Truffes Blanches (saisonnier)
+</li>
+</ul>
+</div>
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=professional%20portrait%20of%20a%20middle-aged%20French%20chef%20in%20a%20white%20chefs%20coat%20and%20traditional%20chefs%20hat%2C%20standing%20confidently%20with%20arms%20crossed%20in%20a%20high-end%20restaurant%20kitchen.%20The%20chef%20has%20a%20warm%2C%20confident%20expression.%20The%20lighting%20is%20professional%20and%20flattering%2C%20highlighting%20the%20chefs%20features%20while%20creating%20a%20sophisticated%20atmosphere&width=600&height=800&seq=11&orientation=portrait" alt="Chef Jean-Pierre Dubois" class="w-full h-auto rounded-lg shadow-lg">
+<div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg">
+<div class="flex space-x-2">
+<div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full">
+<i class="ri-star-fill text-yellow-500"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full">
+<i class="ri-star-fill text-yellow-500"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full">
+<i class="ri-star-fill text-yellow-500"></i>
+</div>
+</div>
+<div class="text-sm text-gray-600 mt-1">Guide Michelin</div>
+</div>
+</div>
+</div>
+<div class="mt-20">
+<h3 class="text-2xl font-bold text-center mb-10">Créations Signatures</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-gray-50 rounded-lg overflow-hidden shadow-md">
+<img src="https://readdy.ai/api/search-image?query=elegant%20lobster%20dish%20with%20saffron%20sauce%2C%20microgreens%2C%20and%20edible%20flowers%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20a%20drizzle%20of%20herb%20oil.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=400&height=300&seq=12&orientation=landscape" alt="Homard Bleu" class="w-full h-48 object-cover object-top">
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">Homard Bleu de Bretagne</h4>
+<p class="text-gray-600">Homard poché au beurre, émulsion au safran et légumes croquants</p>
+</div>
+</div>
+<div class="bg-gray-50 rounded-lg overflow-hidden shadow-md">
+<img src="https://readdy.ai/api/search-image?query=elegant%20rack%20of%20lamb%20with%20herb%20crust%2C%20potato%20puree%2C%20and%20seasonal%20vegetables%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20a%20drizzle%20of%20jus.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=400&height=300&seq=13&orientation=landscape" alt="Carré d'Agneau" class="w-full h-48 object-cover object-top">
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">Carré d'Agneau en Croûte d'Herbes</h4>
+<p class="text-gray-600">Agneau du Limousin, croûte aux herbes fraîches, jus corsé</p>
+</div>
+</div>
+<div class="bg-gray-50 rounded-lg overflow-hidden shadow-md">
+<img src="https://readdy.ai/api/search-image?query=elegant%20chocolate%20dessert%20with%20gold%20leaf%2C%20raspberry%20coulis%2C%20and%20fresh%20berries%20on%20a%20white%20plate.%20The%20dish%20is%20artistically%20presented%20with%20a%20quenelle%20of%20ice%20cream.%20The%20lighting%20is%20soft%20and%20professional%2C%20highlighting%20the%20textures%20and%20colors%20of%20the%20dish&width=400&height=300&seq=14&orientation=landscape" alt="Dôme au Chocolat" class="w-full h-48 object-cover object-top">
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">Dôme au Chocolat Grand Cru</h4>
+<p class="text-gray-600">Chocolat Valrhona, cœur coulant caramel, crème glacée à la vanille</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer id="contact" class="bg-gray-900 text-white pt-16 pb-8">
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+<div>
+<h3 class="text-2xl font-['Pacifico'] text-primary mb-6">Le Gourmet</h3>
+<p class="text-gray-400 mb-6">Une expérience gastronomique d'exception au cœur de Paris depuis 2010.</p>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors">
+<i class="ri-instagram-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors">
+<i class="ri-twitter-fill"></i>
+</a>
+</div>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-6">Horaires d'Ouverture</h4>
+<ul class="space-y-3 text-gray-400">
+<li class="flex justify-between">
+<span>Lundi - Mardi</span>
+<span>Fermé</span>
+</li>
+<li class="flex justify-between">
+<span>Mercredi - Vendredi</span>
+<span>12h - 14h / 19h - 22h</span>
+</li>
+<li class="flex justify-between">
+<span>Samedi</span>
+<span>19h - 23h</span>
+</li>
+<li class="flex justify-between">
+<span>Dimanche</span>
+<span>12h - 15h</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-6">Contact</h4>
+<ul class="space-y-3 text-gray-400">
+<li class="flex items-start">
+<div class="w-5 h-5 flex items-center justify-center mr-3 mt-1">
+<i class="ri-map-pin-line"></i>
+</div>
+<span>24 Rue de la Gastronomie<br>75008 Paris, France</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-3">
+<i class="ri-phone-line"></i>
+</div>
+<span>+33 1 42 86 XX XX</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-3">
+<i class="ri-mail-line"></i>
+</div>
+<span>contact@legourmet.fr</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-6">Newsletter</h4>
+<p class="text-gray-400 mb-4">Inscrivez-vous pour recevoir nos offres spéciales et événements.</p>
+<div class="flex">
+<input type="email" id="newsletter-email" placeholder="Votre email" class="flex-1 px-4 py-2 bg-gray-800 border-none rounded-l focus:outline-none focus:ring-2 focus:ring-primary">
+<button id="newsletter-submit" class="bg-primary hover:bg-opacity-90 px-4 py-2 rounded-r whitespace-nowrap !rounded-button">S'inscrire</button>
+</div>
+<div id="newsletter-toast" class="fixed bottom-4 right-4 max-w-md bg-white rounded-lg shadow-lg transform transition-transform duration-300 translate-y-full z-50">
+<div class="flex p-4">
+<div class="flex-shrink-0 w-6 h-6 flex items-center justify-center mr-3">
+<i id="newsletter-toast-icon"></i>
+</div>
+<div class="flex-1">
+<p id="newsletter-toast-message" class="text-sm font-medium"></p>
+</div>
+<button id="newsletter-toast-close" class="ml-4 flex-shrink-0 text-gray-400 hover:text-gray-500">
+<i class="ri-close-line"></i>
+</button>
+</div>
+</div>
+<div class="mt-6">
+<h5 class="text-sm font-semibold mb-3">Moyens de paiement</h5>
+<div class="flex space-x-3">
+<div class="w-8 h-8 flex items-center justify-center text-gray-400">
+<i class="ri-visa-fill ri-lg"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center text-gray-400">
+<i class="ri-mastercard-fill ri-lg"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center text-gray-400">
+<i class="ri-paypal-fill ri-lg"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center text-gray-400">
+<i class="ri-american-express-fill ri-lg"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+<p class="text-gray-500 text-sm">© 2025 Le Gourmet Élégant. Tous droits réservés.</p>
+<div class="flex space-x-6 mt-4 md:mt-0">
+<a href="#" class="text-gray-500 hover:text-gray-300 text-sm">Mentions légales</a>
+<a href="#" class="text-gray-500 hover:text-gray-300 text-sm">Politique de confidentialité</a>
+<a href="#" class="text-gray-500 hover:text-gray-300 text-sm">CGV</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Newsletter Script -->
+<script id="newsletter-script">
+document.addEventListener('DOMContentLoaded', function() {
+const emailInput = document.getElementById('newsletter-email');
+const submitButton = document.getElementById('newsletter-submit');
+const toast = document.getElementById('newsletter-toast');
+const toastMessage = document.getElementById('newsletter-toast-message');
+const toastIcon = document.getElementById('newsletter-toast-icon');
+const toastClose = document.getElementById('newsletter-toast-close');
+function validateEmail(email) {
+return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+function showToast(success, message) {
+toastMessage.textContent = message;
+toastIcon.className = success ? 'ri-check-line text-green-500' : 'ri-error-warning-line text-red-500';
+toast.classList.remove('translate-y-full');
+toast.classList.add('translate-y-0');
+setTimeout(() => {
+hideToast();
+}, 5000);
+}
+function hideToast() {
+toast.classList.remove('translate-y-0');
+toast.classList.add('translate-y-full');
+}
+submitButton.addEventListener('click', function() {
+const email = emailInput.value.trim();
+if (!email) {
+showToast(false, 'Veuillez entrer votre adresse email.');
+return;
+}
+if (!validateEmail(email)) {
+showToast(false, 'Veuillez entrer une adresse email valide.');
+return;
+}
+showToast(true, 'Merci pour votre inscription ! Vous recevrez bientôt nos offres spéciales.');
+emailInput.value = '';
+});
+toastClose.addEventListener('click', hideToast);
+});
+</script>
+<!-- Confirmation Modal -->
+<div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+<div class="bg-white rounded-lg shadow-xl p-8 max-w-md w-full">
+<div class="text-center mb-6">
+<div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="ri-check-line ri-2x text-green-500"></i>
+</div>
+<h3 class="text-2xl font-bold text-gray-800">Réservation Confirmée !</h3>
+<p class="text-gray-600 mt-2">Votre table a été réservée avec succès.</p>
+</div>
+<div class="bg-gray-50 rounded p-4 mb-6">
+<div class="flex justify-between mb-2">
+<span class="text-gray-600">Date :</span>
+<span class="font-medium" id="confirm-date">19 juin 2025</span>
+</div>
+<div class="flex justify-between mb-2">
+<span class="text-gray-600">Heure :</span>
+<span class="font-medium" id="confirm-time">19:30</span>
+</div>
+<div class="flex justify-between mb-2">
+<span class="text-gray-600">Personnes :</span>
+<span class="font-medium" id="confirm-guests">2</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Référence :</span>
+<span class="font-medium" id="confirm-reference">LG25061901</span>
+</div>
+</div>
+<p class="text-gray-600 text-sm mb-6">Un email de confirmation a été envoyé à votre adresse email. Pour toute modification, veuillez nous contacter au moins 24h à l'avance.</p>
+<button id="close-modal" class="w-full bg-primary hover:bg-opacity-90 text-white py-3 rounded-button font-medium transition-all whitespace-nowrap">Fermer</button>
+</div>
+</div>
+<!-- Mobile Menu Script -->
+<script id="mobile-menu-script">
+document.addEventListener('DOMContentLoaded', function() {
+const mobileMenuButton = document.getElementById('mobile-menu-button');
+const mobileMenu = document.getElementById('mobile-menu');
+const logoLink = document.querySelector('a[href="#accueil"]');
+
+logoLink.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('accueil').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+});
+mobileMenuButton.addEventListener('click', function() {
+mobileMenu.classList.toggle('hidden');
+// Change icon
+const icon = mobileMenuButton.querySelector('i');
+if (mobileMenu.classList.contains('hidden')) {
+icon.classList.remove('ri-close-line');
+icon.classList.add('ri-menu-line');
+} else {
+icon.classList.remove('ri-menu-line');
+icon.classList.add('ri-close-line');
+}
+});
+// Close menu when clicking on a link
+const mobileLinks = mobileMenu.querySelectorAll('a');
+mobileLinks.forEach(link => {
+link.addEventListener('click', function() {
+mobileMenu.classList.add('hidden');
+const icon = mobileMenuButton.querySelector('i');
+icon.classList.remove('ri-close-line');
+icon.classList.add('ri-menu-line');
+});
+});
+});
+</script>
+<!-- Menu Filter Script -->
+<script id="menu-filter-script">
+document.addEventListener('DOMContentLoaded', function() {
+const filterButtons = document.querySelectorAll('.menu-filter-btn');
+const menuItems = document.querySelectorAll('.menu-item');
+filterButtons.forEach(button => {
+button.addEventListener('click', function() {
+// Remove active class from all buttons
+filterButtons.forEach(btn => {
+btn.classList.remove('bg-primary', 'text-white');
+btn.classList.add('text-gray-700');
+});
+// Add active class to clicked button
+this.classList.add('bg-primary', 'text-white');
+this.classList.remove('text-gray-700');
+const filter = this.getAttribute('data-filter');
+// Show/hide menu items based on filter
+menuItems.forEach(item => {
+if (filter === 'all' || item.getAttribute('data-category') === filter) {
+item.style.display = 'block';
+} else {
+item.style.display = 'none';
+}
+});
+});
+});
+// Show all menu items by default
+menuItems.forEach(item => {
+item.style.display = 'block';
+});
+});
+</script>
+<!-- Reservation Form Script -->
+<script id="reservation-form-script">
+document.addEventListener('DOMContentLoaded', function() {
+// Guest counter
+const decreaseBtn = document.getElementById('decrease-guests');
+const increaseBtn = document.getElementById('increase-guests');
+const guestsInput = document.getElementById('guests');
+decreaseBtn.addEventListener('click', function() {
+let value = parseInt(guestsInput.value);
+if (value > 1) {
+guestsInput.value = value - 1;
+}
+});
+increaseBtn.addEventListener('click', function() {
+let value = parseInt(guestsInput.value);
+if (value < 12) {
+guestsInput.value = value + 1;
+}
+});
+// Date picker
+const datePickerCells = document.querySelectorAll('.date-picker-cell:not(.date-disabled)');
+datePickerCells.forEach(cell => {
+cell.addEventListener('click', function() {
+// Remove selected class from all cells
+datePickerCells.forEach(c => {
+c.classList.remove('date-selected');
+});
+// Add selected class to clicked cell
+this.classList.add('date-selected');
+});
+});
+// Time slots
+const timeSlots = document.querySelectorAll('.time-slot:not(.time-disabled)');
+timeSlots.forEach(slot => {
+slot.addEventListener('click', function() {
+// Remove selected class from all slots
+timeSlots.forEach(s => {
+s.classList.remove('time-selected');
+});
+// Add selected class to clicked slot
+this.classList.add('time-selected');
+});
+});
+// Confirm reservation
+const confirmBtn = document.getElementById('confirm-reservation');
+const modal = document.getElementById('confirmation-modal');
+const closeModalBtn = document.getElementById('close-modal');
+confirmBtn.addEventListener('click', function() {
+// Get form values
+const name = document.getElementById('name').value;
+const email = document.getElementById('email').value;
+const phone = document.getElementById('phone').value;
+const guests = document.getElementById('guests').value;
+// Validate form
+if (!name || !email || !phone) {
+alert('Veuillez remplir tous les champs obligatoires.');
+return;
+}
+// Update confirmation details
+document.getElementById('confirm-guests').textContent = guests;
+// Show modal
+modal.classList.remove('hidden');
+});
+closeModalBtn.addEventListener('click', function() {
+modal.classList.add('hidden');
+});
+});
+</script>
+<!-- Hero Slideshow Script -->
+<script id="hero-slideshow-script">
+document.addEventListener('DOMContentLoaded', function() {
+// Hero section background images
+const heroSection = document.querySelector('.hero-section');
+const slideDots = document.querySelectorAll('[id^="slide-dot-"]');
+const slides = [
+'url("https://readdy.ai/api/search-image?query=elegant%20restaurant%20interior%20with%20warm%20lighting%2C%20wooden%20tables%20with%20white%20tablecloths%2C%20crystal%20glasses%2C%20and%20a%20sophisticated%20ambiance.%20The%20image%20should%20have%20a%20soft%2C%20warm%20color%20palette%20with%20amber%20and%20golden%20tones%2C%20creating%20an%20inviting%20and%20luxurious%20atmosphere&width=1920&height=1080&seq=1&orientation=landscape")',
+'url("https://readdy.ai/api/search-image?query=elegant%20plated%20gourmet%20dish%20with%20beautiful%20presentation%2C%20vibrant%20colors%2C%20and%20artistic%20food%20arrangement.%20The%20lighting%20is%20professional%20and%20highlights%20the%20textures%20and%20details%20of%20the%20food.%20The%20background%20is%20blurred%20with%20a%20soft%20bokeh%20effect%2C%20creating%20a%20luxurious%20restaurant%20atmosphere&width=1920&height=1080&seq=15&orientation=landscape")',
+'url("https://readdy.ai/api/search-image?query=elegant%20chef%20in%20a%20professional%20kitchen%20plating%20a%20gourmet%20dish%20with%20precision.%20The%20kitchen%20is%20modern%20with%20stainless%20steel%20equipment.%20The%20lighting%20is%20dramatic%2C%20highlighting%20the%20chef%5Cs%20concentration%20and%20the%20steam%20rising%20from%20the%20food.%20The%20atmosphere%20conveys%20culinary%20expertise%20and%20passion&width=1920&height=1080&seq=16&orientation=landscape")'
+];
+let currentSlide = 0;
+function showSlide(index) {
+heroSection.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), ${slides[index]}`;
+// Update dots
+slideDots.forEach((dot, i) => {
+if (i === index) {
+dot.classList.add('bg-opacity-100');
+dot.classList.remove('bg-opacity-50');
+} else {
+dot.classList.add('bg-opacity-50');
+dot.classList.remove('bg-opacity-100');
+}
+});
+}
+// Set initial slide
+showSlide(currentSlide);
+// Auto-advance slides
+setInterval(() => {
+currentSlide = (currentSlide + 1) % slides.length;
+showSlide(currentSlide);
+}, 5000);
+// Click on dots to change slides
+slideDots.forEach((dot, index) => {
+dot.addEventListener('click', () => {
+currentSlide = index;
+showSlide(currentSlide);
+});
+});
+});
+</script>
+</body>
+</html>
